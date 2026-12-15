@@ -2,46 +2,46 @@
 
 public class EmployeeRegistry
 {
-    public readonly HashSet<Employee> Employees = [];
-    public int Count => Employees.Count;
+    private readonly List<Employee> _employees = [];
 
-    public bool Add(Employee employee)
+    public IReadOnlyList<Employee> Employees => _employees;
+    public int Count => _employees.Count;
+
+    public void Add(Employee employee)
     {
-        return Employees.Add(employee);
+        ArgumentNullException.ThrowIfNull(employee);
+        _employees.Add(employee);
     }
 
     public List<Employee> GetEmployees()
     {
-        return [.. Employees];
-    }
-    
-    public bool Remove(Employee employee)
-    { 
-        return Employees.Contains(employee) && Employees.Remove(employee);
-    }
-    
-    public void Print()
-    {
-        if (Employees.Count > 0)
-        {
-            foreach (var employee in Employees)
-            {
-                Console.WriteLine(employee);
-            }
-        }
-        else Console.WriteLine("The Employee registry is empty.");
+        return [.. _employees];
     }
 
-    public void Print(StringWriter writer)
+    public bool Remove(Employee employee)
     {
-        if (Employees.Count > 0)
-        {
-            foreach (var employee in Employees)
-            {
-                writer.WriteLine(employee);
-            }
-        }
-        else writer.WriteLine("The Employee registry is empty.");
+        ArgumentNullException.ThrowIfNull(employee);
+        return _employees.Remove(employee);
     }
-    
+
+    public void Print()
+    {
+        Print(Console.Out);
+    }
+
+    public void Print(TextWriter writer)
+    {
+        ArgumentNullException.ThrowIfNull(writer);
+
+        if (_employees.Count == 0)
+        {
+            writer.WriteLine("The employee registry is empty.");
+            return;
+        }
+
+        foreach (var employee in _employees)
+        {
+            writer.WriteLine(employee);
+        }
+    }
 }

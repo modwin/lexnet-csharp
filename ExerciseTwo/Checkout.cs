@@ -1,7 +1,10 @@
 ﻿using System.Collections.Generic;
 
 namespace ExerciseTwo;
-
+/**
+ * Klass för att spara biljetter och beräkna kostnaden för dem som ska köpas då
+ *  Program är i "kassan".
+ */
 internal class Checkout
 {
     private List<Ticket> _tickets = [];

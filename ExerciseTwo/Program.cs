@@ -64,14 +64,14 @@ namespace ExerciseTwo
             Console.WriteLine("\n--- Biljettpris för en person ---");
             int age = ReadValidInt("Ange ålder: ", minValue: 0);
             var ticket = new Ticket(age);
-            Console.WriteLine(ticket);   
+            Console.WriteLine(ticket);
         }
 
         private void ShowGroupPrice()
         {
             Console.WriteLine("\n--- Biljettpris för ett sällskap ---");
             _checkout.ClearTickets();
-            
+
             int groupSize = ReadValidInt("Hur många personer ska gå på bio? ", minValue: 1);
 
             for (int i = 1; i <= groupSize; i++)
@@ -79,7 +79,7 @@ namespace ExerciseTwo
                 int age = ReadValidInt($"Ange ålder för person {i}: ", minValue: 0);
                 _checkout.AddTicket(new Ticket(age));
             }
-            
+
             Console.WriteLine("\n--- Sammanfattning ---");
             Console.WriteLine($"Antal personer: {_checkout.TicketCount}");
             Console.WriteLine($"Totalkostnad för hela sällskapet: {_checkout.CalculatePrice()}kr");
@@ -87,7 +87,6 @@ namespace ExerciseTwo
 
         private void ShowThirdWord()
         {
-
         }
 
         private void RepeatTextTenTimes()
@@ -107,13 +106,15 @@ namespace ExerciseTwo
 
                 Console.WriteLine("Texten kan inte vara tom. Försök igen.");
             }
+
             for (int i = 1; i <= 10; i++)
             {
                 Console.Write(i < 10 ? $"{i}. {text}, " : $"{i}. {text}");
             }
+
             Console.WriteLine();
         }
-        
+
         private static int ReadValidInt(string prompt, int minValue)
         {
             while (true)

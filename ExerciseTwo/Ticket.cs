@@ -2,6 +2,9 @@
 
 namespace ExerciseTwo;
 
+/**
+ * Enkel dataklass för att representera biljettpris.
+ */
 public record Ticket
 {
     public int Age { get; }

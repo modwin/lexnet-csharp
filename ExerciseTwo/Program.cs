@@ -41,7 +41,15 @@ namespace ExerciseTwo
                 case "1":
                     ShowTicketPrice();
                     break;
-
+                case "2":
+                    ShowGroupPrice();
+                    break;
+                case "3":
+                    RepeatTextTenTimes();
+                    break;
+                case "4":
+                    ShowThirdWord();
+                    break;
                 case "0":
                     Quit();
                     break;
@@ -54,7 +62,19 @@ namespace ExerciseTwo
         private static void ShowTicketPrice()
         {
             
-        } 
+        }
+
+        private void ShowGroupPrice()
+        {
+        }
+
+        private void ShowThirdWord()
+        {
+        }
+
+        private void RepeatTextTenTimes()
+        {
+        }
 
         private void Quit()
         {

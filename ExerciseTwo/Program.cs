@@ -61,7 +61,10 @@ namespace ExerciseTwo
 
         private static void ShowTicketPrice()
         {
-            
+            Console.WriteLine("\n--- Biljettpris för en person ---");
+            int age = ReadValidInt("Ange ålder: ", minValue: 0);
+            var ticket = new Ticket(age);
+            Console.WriteLine(ticket);   
         }
 
         private void ShowGroupPrice()

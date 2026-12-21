@@ -6,12 +6,13 @@ namespace ExerciseTwo
     {
         private bool _isRunning = true;
         private readonly Checkout _checkout = new Checkout();
-
+        
         public static void Main()
         {
             new Program().Run();
         }
 
+        // Kör programmet så länge användaren inte valt att avsluta programmet, vilket sätter isRunning till falskt.
         private void Run()
         {
             while (_isRunning)
@@ -20,6 +21,7 @@ namespace ExerciseTwo
             }
         }
 
+        // Huvudmenyn för programmet. Skriver ut menyn, tar emot användarens val och styr programflödet därefter.
         private void MainMenu()
         {
             string? input = "";
@@ -58,7 +60,8 @@ namespace ExerciseTwo
                     break;
             }
         }
-
+        
+        // Menyval 1: Läser in en ålder och skriver ut biljettpriset för en person.
         private static void ShowTicketPrice()
         {
             Console.WriteLine("\n--- Biljettpris för en person ---");
@@ -66,7 +69,8 @@ namespace ExerciseTwo
             var ticket = new Ticket(age);
             Console.WriteLine(ticket);
         }
-
+        
+        // Menyval 2: Läser in antal personer och skriver ut det totala priset.
         private void ShowGroupPrice()
         {
             Console.WriteLine("\n--- Biljettpris för ett sällskap ---");
@@ -84,28 +88,8 @@ namespace ExerciseTwo
             Console.WriteLine($"Antal personer: {_checkout.TicketCount}");
             Console.WriteLine($"Totalkostnad för hela sällskapet: {_checkout.CalculatePrice()}kr");
         }
-
-        private void ShowThirdWord()
-        {
-            Console.WriteLine("\n--- Det tredje ordet ---");
-
-            while (true)
-            {
-                Console.Write("Ange en mening med minst 3 ord: ");
-                string sentence = Console.ReadLine() ?? string.Empty;
-
-                var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-                if (words.Length >= 3)
-                {
-                    Console.WriteLine($"Det tredje ordet är: {words[2]}");
-                    return;
-                }
-
-                Console.WriteLine("Meningen måste innehålla minst 3 ord. Försök igen.");
-            }
-        }
-
+        
+        // Menyval 3: Upprepar en godtycklig sträng tio gånger.
         private void RepeatTextTenTimes()
         {
             Console.WriteLine("\n--- Upprepa tio gånger ---");
@@ -131,7 +115,30 @@ namespace ExerciseTwo
 
             Console.WriteLine();
         }
+        
+        // Menyval 4: Delar upp en mening på mellanslag och skriver ut det tredje ordet.
+        private void ShowThirdWord()
+        {
+            Console.WriteLine("\n--- Det tredje ordet ---");
 
+            while (true)
+            {
+                Console.Write("Ange en mening med minst 3 ord: ");
+                string sentence = Console.ReadLine() ?? string.Empty;
+
+                var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                if (words.Length >= 3)
+                {
+                    Console.WriteLine($"Det tredje ordet är: {words[2]}");
+                    return;
+                }
+
+                Console.WriteLine("Meningen måste innehålla minst 3 ord. Försök igen.");
+            }
+        }
+        
+        // Hjälpmetod för att läsa in ett giltigt heltal från användaren.
         private static int ReadValidInt(string prompt, int minValue)
         {
             while (true)
@@ -147,7 +154,8 @@ namespace ExerciseTwo
                 Console.WriteLine($"Felaktig input. Ange ett heltal som är minst {minValue}.");
             }
         }
-
+        
+        // Menyval 0: Avslutar programmet genom att ställa in _isRunning till false, vilket avslutar loopen i Run().
         private void Quit()
         {
             _isRunning = false;

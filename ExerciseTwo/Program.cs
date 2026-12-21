@@ -36,7 +36,25 @@ namespace ExerciseTwo
             Console.WriteLine(menu);
             Console.Write("Ditt menyval:");
             input = Console.ReadLine()?.Trim() ?? string.Empty;
+            switch (input)
+            {
+                case "1":
+                    ShowTicketPrice();
+                    break;
+
+                case "0":
+                    Quit();
+                    break;
+                default:
+                    Console.WriteLine("Felaktig input. Ange en siffra mellan 0 och 4.");
+                    break;
+            }
         }
+
+        private static void ShowTicketPrice()
+        {
+            
+        } 
 
         private void Quit()
         {

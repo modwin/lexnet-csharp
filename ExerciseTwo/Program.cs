@@ -6,6 +6,7 @@ namespace ExerciseTwo
     internal class Program
     {
         private bool _isRunning = true;
+        private readonly Checkout _checkout = new Checkout();
         
         public static void Main()
         {
@@ -14,7 +15,6 @@ namespace ExerciseTwo
 
         private void Run()
         {
-            Checkout checkout = new Checkout();
             while (_isRunning)
             {
                 MainMenu();

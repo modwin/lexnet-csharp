@@ -79,6 +79,10 @@ namespace ExerciseTwo
                 int age = ReadValidInt($"Ange ålder för person {i}: ", minValue: 0);
                 _checkout.AddTicket(new Ticket(age));
             }
+            
+            Console.WriteLine("\n--- Sammanfattning ---");
+            Console.WriteLine($"Antal personer: {_checkout.TicketCount}");
+            Console.WriteLine($"Totalkostnad för hela sällskapet: {_checkout.CalculatePrice()}kr");
         }
 
         private void ShowThirdWord()

@@ -69,6 +69,16 @@ namespace ExerciseTwo
 
         private void ShowGroupPrice()
         {
+            Console.WriteLine("\n--- Biljettpris för ett sällskap ---");
+            _checkout.ClearTickets();
+            
+            int groupSize = ReadValidInt("Hur många personer ska gå på bio? ", minValue: 1);
+
+            for (int i = 1; i <= groupSize; i++)
+            {
+                int age = ReadValidInt($"Ange ålder för person {i}: ", minValue: 0);
+                _checkout.AddTicket(new Ticket(age));
+            }
         }
 
         private void ShowThirdWord()

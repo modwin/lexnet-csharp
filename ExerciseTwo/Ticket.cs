@@ -49,4 +49,6 @@ public record Ticket
         // Övriga betalar standardpris (vuxna 20–64 år)
         return ("Standardpris", 120);
     }
+    
+    public override string ToString() => $"{Category}: {Price}kr";
 }

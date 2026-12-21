@@ -19,5 +19,13 @@ internal class Checkout
         return total;
     }
 
-
+    public void AddTicket(Ticket ticket)
+    {
+        _tickets.Add(ticket);
+    }
+    
+    public void ClearTickets()
+    {
+        _tickets.Clear();
+    }
 }

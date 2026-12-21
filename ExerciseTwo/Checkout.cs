@@ -5,5 +5,19 @@ namespace ExerciseTwo;
 internal class Checkout
 {
     private List<Ticket> _tickets = [];
+    
+    public int TicketCount => _tickets.Count;
+    
+    public int? CalculatePrice()
+    {
+        int? total = 0;
+        foreach (var ticket in _tickets)
+        {
+            total += ticket.Price;
+
+        }
+        return total;
+    }
+
 
 }

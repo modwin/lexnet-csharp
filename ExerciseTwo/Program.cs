@@ -87,6 +87,26 @@ namespace ExerciseTwo
 
         private void ShowThirdWord()
         {
+            Console.WriteLine("\n--- Upprepa tio gånger ---");
+            string text;
+
+            while (true)
+            {
+                Console.Write("Ange valfri text: ");
+                text = (Console.ReadLine() ?? string.Empty).Trim();
+
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    break;
+                }
+
+                Console.WriteLine("Texten kan inte vara tom. Försök igen.");
+            }
+            for (int i = 1; i <= 10; i++)
+            {
+                Console.Write(i < 10 ? $"{i}. {text}, " : $"{i}. {text}");
+            }
+            Console.WriteLine();
         }
 
         private void RepeatTextTenTimes()

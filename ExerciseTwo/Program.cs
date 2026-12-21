@@ -75,6 +75,22 @@ namespace ExerciseTwo
         private void RepeatTextTenTimes()
         {
         }
+        
+        private static int ReadValidInt(string prompt, int minValue)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine()?.Trim() ?? string.Empty;
+
+                if (int.TryParse(input, out int value) && value >= minValue)
+                {
+                    return value;
+                }
+
+                Console.WriteLine($"Felaktig input. Ange ett heltal som är minst {minValue}.");
+            }
+        }
 
         private void Quit()
         {

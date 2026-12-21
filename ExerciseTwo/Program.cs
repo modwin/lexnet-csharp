@@ -87,6 +87,23 @@ namespace ExerciseTwo
 
         private void ShowThirdWord()
         {
+            Console.WriteLine("\n--- Det tredje ordet ---");
+
+            while (true)
+            {
+                Console.Write("Ange en mening med minst 3 ord: ");
+                string sentence = Console.ReadLine() ?? string.Empty;
+
+                var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                if (words.Length >= 3)
+                {
+                    Console.WriteLine($"Det tredje ordet är: {words[2]}");
+                    return;
+                }
+
+                Console.WriteLine("Meningen måste innehålla minst 3 ord. Försök igen.");
+            }
         }
 
         private void RepeatTextTenTimes()

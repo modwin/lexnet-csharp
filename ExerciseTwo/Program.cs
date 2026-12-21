@@ -87,6 +87,11 @@ namespace ExerciseTwo
 
         private void ShowThirdWord()
         {
+
+        }
+
+        private void RepeatTextTenTimes()
+        {
             Console.WriteLine("\n--- Upprepa tio gånger ---");
             string text;
 
@@ -107,10 +112,6 @@ namespace ExerciseTwo
                 Console.Write(i < 10 ? $"{i}. {text}, " : $"{i}. {text}");
             }
             Console.WriteLine();
-        }
-
-        private void RepeatTextTenTimes()
-        {
         }
         
         private static int ReadValidInt(string prompt, int minValue)
